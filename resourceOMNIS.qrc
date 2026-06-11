@@ -1,0 +1,9 @@
+<RCC>
+  <qresource prefix="icons">
+    <file>caixa-aberta.png</file>
+    <file>vendendo.png</file>
+    <file>dolar.png</file>
+    <file>caixas.png</file>
+    <file>casa.png</file>
+  </qresource>
+</RCC>
