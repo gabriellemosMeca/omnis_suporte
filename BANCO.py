@@ -3,6 +3,7 @@ import firebase_admin
 from firebase_admin import credentials
 from firebase_admin import db  # Mudamos de 'firestore' para 'db'
 import pyrebase
+import sqlite3
 
 class FIREBASE_SAIBOT:
     def __init__(self):
@@ -69,14 +70,39 @@ class FIREBASE_OMNIS:
         firebase_admin.initialize_app(cred, {
             'databaseURL': 'https://omnis-dev-bd429-default-rtdb.firebaseio.com/'
         })
-        self.db_O = {'maquinas': db.reference('maquinas')}
+        self.db_O = db.reference('VENDAS')
 
         print("🔥 Conexão com o Firebase estabelecida com sucesso!")
+        self.maquinas = None
 
         try:
             # No Realtime Database trabalhamos com caminhos/referências (como pastas)
-            self.maquinas = self.db_O['maquinas'].child('serie')
+            self.maquinas = self.db_O.child('maquinas').child('serie')
             
             
         except Exception as e:
             print("error", e)
+            
+    def fn_addProd(self,serie,dados):
+        self.db_O.child(serie).push(dados)
+    
+    def fn_getProd(self,serie):
+        return self.db_O.child(serie).get()
+        
+    
+class LOCAL:
+    def __init__(self, nomeBanco):
+        self.nomeBanco = nomeBanco
+        self.conexao = sqlite3.connect(self.nomeBanco, check_same_thread=False)
+        self.cursor = self.conexao.cursor()
+        print(f"Conectado ao banco: {self.nomeBanco}")
+
+ 
+    def getAll(self):
+        self.cursor.execute("SELECT codigo_produto, descricao_produto, custo_medio_unitario, nome_setor, saldo_estoque FROM estoque")
+        resultado = self.cursor.fetchall()
+        return resultado
+    
+
+    def fechar(self):
+        self.conexao.close()

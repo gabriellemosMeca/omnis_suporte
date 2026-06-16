@@ -17,9 +17,10 @@ from PySide6.QtGui import (QAction, QBrush, QColor, QConicalGradient,
     QPainter, QPalette, QPixmap, QRadialGradient,
     QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QFrame, QGroupBox,
-    QHeaderView, QLabel, QMainWindow, QMenu,
-    QMenuBar, QPushButton, QSizePolicy, QStackedWidget,
-    QStatusBar, QTableWidget, QTableWidgetItem, QWidget)
+    QHeaderView, QLabel, QLineEdit, QMainWindow,
+    QMenu, QMenuBar, QPushButton, QSizePolicy,
+    QStackedWidget, QStatusBar, QTableWidget, QTableWidgetItem,
+    QVBoxLayout, QWidget)
 import resourceOMNIS_rc
 
 class Ui_MainWindow(object):
@@ -352,6 +353,82 @@ class Ui_MainWindow(object):
         self.stackedWidget.addWidget(self.page_3)
         self.page_4 = QWidget()
         self.page_4.setObjectName(u"page_4")
+        self.tableSell = QTableWidget(self.page_4)
+        self.tableSell.setObjectName(u"tableSell")
+        self.tableSell.setGeometry(QRect(70, 90, 811, 451))
+        self.linePrdSell = QLineEdit(self.page_4)
+        self.linePrdSell.setObjectName(u"linePrdSell")
+        self.linePrdSell.setGeometry(QRect(70, 50, 111, 31))
+        self.label_4 = QLabel(self.page_4)
+        self.label_4.setObjectName(u"label_4")
+        self.label_4.setGeometry(QRect(70, 13, 111, 31))
+        self.label_4.setAlignment(Qt.AlignCenter)
+        self.lineDesSell = QLineEdit(self.page_4)
+        self.lineDesSell.setObjectName(u"lineDesSell")
+        self.lineDesSell.setGeometry(QRect(210, 50, 151, 31))
+        self.label_5 = QLabel(self.page_4)
+        self.label_5.setObjectName(u"label_5")
+        self.label_5.setGeometry(QRect(210, 10, 150, 31))
+        self.label_5.setAlignment(Qt.AlignCenter)
+        self.frmSell = QFrame(self.page_4)
+        self.frmSell.setObjectName(u"frmSell")
+        self.frmSell.setGeometry(QRect(909, 89, 271, 451))
+        self.frmSell.setFrameShape(QFrame.StyledPanel)
+        self.frmSell.setFrameShadow(QFrame.Raised)
+        self.btnSellMinus = QPushButton(self.frmSell)
+        self.btnSellMinus.setObjectName(u"btnSellMinus")
+        self.btnSellMinus.setGeometry(QRect(48, 22, 51, 41))
+        self.btnSellMinus.setStyleSheet(u"border-image: url(:/icons/excluir.png);")
+        self.btnSellPlus = QPushButton(self.frmSell)
+        self.btnSellPlus.setObjectName(u"btnSellPlus")
+        self.btnSellPlus.setGeometry(QRect(178, 22, 51, 41))
+        self.btnSellPlus.setStyleSheet(u"border-image: url(:/icons/adicionar.png);")
+        self.btnAddSell = QPushButton(self.frmSell)
+        self.btnAddSell.setObjectName(u"btnAddSell")
+        self.btnAddSell.setGeometry(QRect(51, 363, 171, 31))
+        self.lineQtdSell = QLineEdit(self.frmSell)
+        self.lineQtdSell.setObjectName(u"lineQtdSell")
+        self.lineQtdSell.setGeometry(QRect(109, 22, 60, 40))
+        self.lineQtdSell.setStyleSheet(u"font: 14pt \"Segoe UI\";")
+        self.verticalLayoutWidget = QWidget(self.frmSell)
+        self.verticalLayoutWidget.setObjectName(u"verticalLayoutWidget")
+        self.verticalLayoutWidget.setGeometry(QRect(30, 120, 221, 231))
+        self.verticalLayout = QVBoxLayout(self.verticalLayoutWidget)
+        self.verticalLayout.setObjectName(u"verticalLayout")
+        self.verticalLayout.setContentsMargins(0, 0, 0, 0)
+        self.label_6 = QLabel(self.verticalLayoutWidget)
+        self.label_6.setObjectName(u"label_6")
+        self.label_6.setAlignment(Qt.AlignCenter)
+
+        self.verticalLayout.addWidget(self.label_6)
+
+        self.lblCodeSell = QLabel(self.verticalLayoutWidget)
+        self.lblCodeSell.setObjectName(u"lblCodeSell")
+        self.lblCodeSell.setStyleSheet(u"font: 18pt \"Segoe UI\";")
+        self.lblCodeSell.setAlignment(Qt.AlignCenter)
+
+        self.verticalLayout.addWidget(self.lblCodeSell)
+
+        self.label_7 = QLabel(self.verticalLayoutWidget)
+        self.label_7.setObjectName(u"label_7")
+        self.label_7.setAlignment(Qt.AlignCenter)
+
+        self.verticalLayout.addWidget(self.label_7)
+
+        self.lbl_custo_totalSell = QLabel(self.verticalLayoutWidget)
+        self.lbl_custo_totalSell.setObjectName(u"lbl_custo_totalSell")
+        self.lbl_custo_totalSell.setStyleSheet(u"font: 18pt \"Segoe UI\";")
+        self.lbl_custo_totalSell.setAlignment(Qt.AlignCenter)
+
+        self.verticalLayout.addWidget(self.lbl_custo_totalSell)
+
+        self.btnDesenho = QPushButton(self.frmSell)
+        self.btnDesenho.setObjectName(u"btnDesenho")
+        self.btnDesenho.setGeometry(QRect(51, 413, 171, 31))
+        self.btnDesenho.setStyleSheet(u"background-color: rgb(85, 108, 78);")
+        self.btn_searchSell = QPushButton(self.page_4)
+        self.btn_searchSell.setObjectName(u"btn_searchSell")
+        self.btn_searchSell.setGeometry(QRect(709, 47, 171, 31))
         self.stackedWidget.addWidget(self.page_4)
         self.page_5 = QWidget()
         self.page_5.setObjectName(u"page_5")
@@ -438,7 +515,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stackedWidget.setCurrentIndex(4)
+        self.stackedWidget.setCurrentIndex(3)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -454,6 +531,17 @@ class Ui_MainWindow(object):
         self.label_3.setText(QCoreApplication.translate("MainWindow", u"DESENHO DA VERS\u00c3O", None))
         self.lbl_img_prd.setText("")
         self.groupBox.setTitle(QCoreApplication.translate("MainWindow", u"Estoque NOMUS", None))
+        self.label_4.setText(QCoreApplication.translate("MainWindow", u"PRODUTO", None))
+        self.label_5.setText(QCoreApplication.translate("MainWindow", u"DESCRI\u00c7\u00c3O", None))
+        self.btnSellMinus.setText("")
+        self.btnSellPlus.setText("")
+        self.btnAddSell.setText(QCoreApplication.translate("MainWindow", u"ADICIONAR VENDA", None))
+        self.label_6.setText(QCoreApplication.translate("MainWindow", u"C\u00f3digo do produto", None))
+        self.lblCodeSell.setText(QCoreApplication.translate("MainWindow", u"%s", None))
+        self.label_7.setText(QCoreApplication.translate("MainWindow", u"Custo total", None))
+        self.lbl_custo_totalSell.setText(QCoreApplication.translate("MainWindow", u"%s", None))
+        self.btnDesenho.setText(QCoreApplication.translate("MainWindow", u"DESENHO", None))
+        self.btn_searchSell.setText(QCoreApplication.translate("MainWindow", u"PESQUISAR", None))
         self.btnAnaliseCusto.setText("")
         self.btnUltimasVendas.setText("")
         self.btn_home.setText("")

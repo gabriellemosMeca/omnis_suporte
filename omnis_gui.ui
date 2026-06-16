@@ -185,7 +185,7 @@ QLabel {
 }</string>
     </property>
     <property name="currentIndex">
-     <number>4</number>
+     <number>3</number>
     </property>
     <widget class="QWidget" name="page">
      <widget class="QFrame" name="frame">
@@ -449,7 +449,231 @@ QGroupBox::title {
      </widget>
     </widget>
     <widget class="QWidget" name="page_3"/>
-    <widget class="QWidget" name="page_4"/>
+    <widget class="QWidget" name="page_4">
+     <widget class="QTableWidget" name="tableSell">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>90</y>
+        <width>811</width>
+        <height>451</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="linePrdSell">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>50</y>
+        <width>111</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>13</y>
+        <width>111</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>PRODUTO</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineDesSell">
+      <property name="geometry">
+       <rect>
+        <x>210</x>
+        <y>50</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>210</x>
+        <y>10</y>
+        <width>150</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>DESCRIÇÃO</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QFrame" name="frmSell">
+      <property name="geometry">
+       <rect>
+        <x>909</x>
+        <y>89</y>
+        <width>271</width>
+        <height>451</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <widget class="QPushButton" name="btnSellMinus">
+       <property name="geometry">
+        <rect>
+         <x>48</x>
+         <y>22</y>
+         <width>51</width>
+         <height>41</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">border-image: url(:/icons/excluir.png);</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnSellPlus">
+       <property name="geometry">
+        <rect>
+         <x>178</x>
+         <y>22</y>
+         <width>51</width>
+         <height>41</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">border-image: url(:/icons/adicionar.png);</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnAddSell">
+       <property name="geometry">
+        <rect>
+         <x>51</x>
+         <y>363</y>
+         <width>171</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>ADICIONAR VENDA</string>
+       </property>
+      </widget>
+      <widget class="QLineEdit" name="lineQtdSell">
+       <property name="geometry">
+        <rect>
+         <x>109</x>
+         <y>22</y>
+         <width>60</width>
+         <height>40</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">font: 14pt &quot;Segoe UI&quot;;</string>
+       </property>
+      </widget>
+      <widget class="QWidget" name="verticalLayoutWidget">
+       <property name="geometry">
+        <rect>
+         <x>30</x>
+         <y>120</y>
+         <width>221</width>
+         <height>231</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout">
+        <item>
+         <widget class="QLabel" name="label_6">
+          <property name="text">
+           <string>Código do produto</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblCodeSell">
+          <property name="styleSheet">
+           <string notr="true">font: 18pt &quot;Segoe UI&quot;;</string>
+          </property>
+          <property name="text">
+           <string>%s</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_7">
+          <property name="text">
+           <string>Custo total</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_custo_totalSell">
+          <property name="styleSheet">
+           <string notr="true">font: 18pt &quot;Segoe UI&quot;;</string>
+          </property>
+          <property name="text">
+           <string>%s</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QPushButton" name="btnDesenho">
+       <property name="geometry">
+        <rect>
+         <x>51</x>
+         <y>413</y>
+         <width>171</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">background-color: rgb(85, 108, 78);</string>
+       </property>
+       <property name="text">
+        <string>DESENHO</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QPushButton" name="btn_searchSell">
+      <property name="geometry">
+       <rect>
+        <x>709</x>
+        <y>47</y>
+        <width>171</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>PESQUISAR</string>
+      </property>
+     </widget>
+    </widget>
     <widget class="QWidget" name="page_5"/>
    </widget>
    <widget class="QFrame" name="frmLateral">

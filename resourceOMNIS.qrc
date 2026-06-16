@@ -1,5 +1,7 @@
 <RCC>
   <qresource prefix="icons">
+    <file>excluir.png</file>
+    <file>adicionar.png</file>
     <file>caixa-aberta.png</file>
     <file>vendendo.png</file>
     <file>dolar.png</file>
