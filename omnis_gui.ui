@@ -185,7 +185,7 @@ QLabel {
 }</string>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>4</number>
     </property>
     <widget class="QWidget" name="page">
      <widget class="QFrame" name="frame">
@@ -537,7 +537,7 @@ QGroupBox::title {
         </rect>
        </property>
        <property name="styleSheet">
-        <string notr="true">border-image: url(:/icons/excluir.png);</string>
+        <string notr="true">border-image: url(:/icons/figures/excluir.png);</string>
        </property>
        <property name="text">
         <string/>
@@ -553,7 +553,7 @@ QGroupBox::title {
         </rect>
        </property>
        <property name="styleSheet">
-        <string notr="true">border-image: url(:/icons/adicionar.png);</string>
+        <string notr="true">border-image: url(:/icons/figures/adicionar.png);</string>
        </property>
        <property name="text">
         <string/>
@@ -674,7 +674,60 @@ QGroupBox::title {
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="page_5"/>
+    <widget class="QWidget" name="page_5">
+     <widget class="QTableWidget" name="tableCarrinho">
+      <property name="geometry">
+       <rect>
+        <x>90</x>
+        <y>60</y>
+        <width>800</width>
+        <height>451</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnConSell">
+      <property name="geometry">
+       <rect>
+        <x>740</x>
+        <y>540</y>
+        <width>150</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>CONFIRMAR VENDA</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="lblRespCarr">
+      <property name="geometry">
+       <rect>
+        <x>590</x>
+        <y>516</y>
+        <width>301</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnExcCarr">
+      <property name="geometry">
+       <rect>
+        <x>579</x>
+        <y>540</y>
+        <width>151</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 80, 80);</string>
+      </property>
+      <property name="text">
+       <string>Remover produto</string>
+      </property>
+     </widget>
+    </widget>
    </widget>
    <widget class="QFrame" name="frmLateral">
     <property name="geometry">
@@ -742,7 +795,7 @@ QPushButton#btnHome:hover {
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">border-image: url(:/icons/dolar.png);</string>
+      <string notr="true">border-image: url(:/icons/figures/dolar.png);</string>
      </property>
      <property name="text">
       <string/>
@@ -758,7 +811,7 @@ QPushButton#btnHome:hover {
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">border-image: url(:/icons/vendendo.png);</string>
+      <string notr="true">border-image: url(:/icons/figures/vendendo.png);</string>
      </property>
      <property name="text">
       <string/>
@@ -774,7 +827,7 @@ QPushButton#btnHome:hover {
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">border-image: url(:/icons/casa.png);</string>
+      <string notr="true">border-image: url(:/icons/figures/casa.png);</string>
      </property>
      <property name="text">
       <string/>
@@ -790,7 +843,7 @@ QPushButton#btnHome:hover {
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">border-image: url(:/icons/caixas.png);</string>
+      <string notr="true">border-image: url(:/icons/figures/caixas.png);</string>
      </property>
      <property name="text">
       <string/>
@@ -806,7 +859,23 @@ QPushButton#btnHome:hover {
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">border-image: url(:/icons/caixa-aberta.png);</string>
+      <string notr="true">border-image: url(:/icons/figures/caixa-aberta.png);</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnCarrinho">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>290</y>
+       <width>63</width>
+       <height>63</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">border-image: url(:/icons/figures/vista-lateral-vazia-do-carrinho-de-compras.png);</string>
      </property>
      <property name="text">
       <string/>

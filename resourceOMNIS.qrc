@@ -1,11 +1,12 @@
 <RCC>
   <qresource prefix="icons">
-    <file>excluir.png</file>
-    <file>adicionar.png</file>
-    <file>caixa-aberta.png</file>
-    <file>vendendo.png</file>
-    <file>dolar.png</file>
-    <file>caixas.png</file>
-    <file>casa.png</file>
+    <file>figures/adicionar.png</file>
+    <file>figures/caixa-aberta.png</file>
+    <file>figures/caixas.png</file>
+    <file>figures/casa.png</file>
+    <file>figures/dolar.png</file>
+    <file>figures/excluir.png</file>
+    <file>figures/vendendo.png</file>
+    <file>figures/vista-lateral-vazia-do-carrinho-de-compras.png</file>
   </qresource>
 </RCC>

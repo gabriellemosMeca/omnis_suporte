@@ -59,6 +59,9 @@ class FIREBASE_SAIBOT:
         except Exception as e:
             print(f"❌ Erro ao buscar números de série: {e}")
             return []
+    def get_allProd(self):
+        produtos = self.db.child("produtos").get(self.user_token).val()
+        return produtos
         
 
 class FIREBASE_OMNIS:

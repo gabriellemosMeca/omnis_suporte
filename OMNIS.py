@@ -27,6 +27,8 @@ class OMNIS(QMainWindow, Ui_MainWindow):
         k += 1
         self.pagUltVendas = k
         k += 1
+        self.pagCarrinho = k
+        k += 1
         self.pagEstoque = k
         "STYLE SHEET"
         self.branco = 'background-color: rgb(239, 239, 239);'
@@ -35,17 +37,22 @@ class OMNIS(QMainWindow, Ui_MainWindow):
         
         "BOTOES"
         self.botaoLateral = {'produtos':{'objeto':self.btnProdutos,
-                                         'img':'border-image: url(:/icons/caixas.png);',
+                                         'img':'border-image: url(:/icons/figures/caixas.png);',
                                          'id':self.pagProd},
                              'custos':{'objeto':self.btnAnaliseCusto,
-                                       'img':'border-image: url(:/icons/dolar.png);',
+                                       'img':'border-image: url(:/icons/figures/dolar.png);',
                                        'id':self.pagCusto},
                              'ultimasVendas': {'objeto':self.btnUltimasVendas,
-                                               'img':'border-image: url(:/icons/vendendo.png);',
+                                               'img':'border-image: url(:/icons/figures/vendendo.png);',
                                                'id': self.pagUltVendas},
                              'estoqueAssis':{'objeto':self.btnEstoqueAssis,
-                                             'img':'border-image: url(:/icons/caixa-aberta.png);',
-                                             'id':self.pagEstoque}}
+                                             'img':'border-image: url(:/icons/figures/caixa-aberta.png);',
+                                             'id':self.pagEstoque},
+                             
+                             'carrinho':{'objeto':self.btnCarrinho,
+                                             'img':'border-image: url(:/icons/figures/vista-lateral-vazia-do-carrinho-de-compras.png);',
+                                             'id':self.pagCarrinho}
+                             }
         
         
         "===================================================================="
@@ -72,12 +79,22 @@ class OMNIS(QMainWindow, Ui_MainWindow):
         self.botaoLateral['produtos']['objeto'].clicked.connect(self.fn_produtos)
         self.botaoLateral['ultimasVendas']['objeto'].clicked.connect(self.fn_vendas)
         self.botaoLateral['estoqueAssis']['objeto'].clicked.connect(self.fn_estoque)
+        self.botaoLateral['carrinho']['objeto'].clicked.connect(self.fn_carrinho)
+        self.carrinho = []
+        self.btnAddSell.clicked.connect(self.fn_addCarrinho)
         self.btnSellPlus.clicked.connect(lambda : self.fnVendaQtd(1))
         self.btnSellMinus.clicked.connect(lambda : self.fnVendaQtd(-1))
+        self.btnConSell.clicked.connect(lambda: self.fn_confirmaVenda())
+        self.btnExcCarr.clicked.connect(lambda: self.fn_deleteCarr())
         self.serie = "MAQ-M1C-000"
         self.qtdVenda = 0
         self.qtdVendaAnt = 0
-        self.codigo = ""
+        self.botaoLateral['carrinho']['objeto'].setVisible(False)
+        self.produtoSelecionado = {"codigo":"",
+                                   "descricao":"",
+                                   "custo":0,
+                                   "custoTotal":0,
+                                   "quantidade":0}
         self.codigoAnterior = ""
         self.produtosVenda = {}
         self.btn_searchSell.clicked.connect(self.fnFilterSell)
@@ -110,8 +127,14 @@ class OMNIS(QMainWindow, Ui_MainWindow):
         self.tableSell.setRowCount(len(self.produtos))
         self.tableSell.setColumnCount(len(self.cabecalhoProd))
         self.tableSell.setHorizontalHeaderLabels(self.cabecalhoVendas)
-        
+        self.linePrdSell.returnPressed.connect(self.btn_searchSell.click)
         self.fn_atualiza_tabelaEstoque()
+        
+        "TABELA CARRINHO"
+        self.cabecalhoCarrinho = ["codigo","descricao", "quantidade", "custo unitário", "custo total"]
+        self.tableCarrinho.setRowCount(len(self.carrinho))
+        self.tableCarrinho.setColumnCount(len(self.cabecalhoCarrinho))
+        self.tableCarrinho.setHorizontalHeaderLabels(self.cabecalhoCarrinho)
         
         "===================================================================="
         "============================THREADS================================"
@@ -122,7 +145,6 @@ class OMNIS(QMainWindow, Ui_MainWindow):
         
         
         self.T_fireO = Thread_firebase()
-        self.T_fireO.fnt_enviaVenda(self.produtoTemplate, self.serie)
         self.T_fireO.produtos.connect(self.fntGetProd)
         self.T_fireO.fnt_getVenda(self.serie)
         
@@ -134,6 +156,37 @@ class OMNIS(QMainWindow, Ui_MainWindow):
         
         
     "FUNÇÕES DA INTERFACE"
+    def fn_confirmaVenda(self):
+        self.lblRespCarr.setText("Finalizando venda...")
+        self.T_fireO.fnt_enviaVenda(self.carrinho, self.maquinaAtual)
+        self.lblRespCarr.setText("Venda finalizada")
+        self.stackedWidget.setCurrentIndex(self.pagUltVendas)
+        self.carrinho.clear()
+        
+    def fn_carrinho(self):
+        self.tableCarrinho.setRowCount(len(self.carrinho))
+        for i, produtos in enumerate(self.carrinho):
+            k = 0
+            self.tableCarrinho.setItem(i, k, QTableWidgetItem(str(produtos['codigo'])))
+            k += 1
+            self.tableCarrinho.setItem(i, k, QTableWidgetItem(str(produtos['descricao'])))
+            self.tableCarrinho.setColumnWidth(k, 350)
+            k += 1
+            self.tableCarrinho.setItem(i, k, QTableWidgetItem(str(produtos['quantidade'])))
+            k += 1
+            self.tableCarrinho.setItem(i, k, QTableWidgetItem(str(produtos['custo'])))
+            k += 1
+            self.tableCarrinho.setItem(i, k, QTableWidgetItem(str(produtos['custoTotal'])))
+            k += 1
+          
+        self.stackedWidget.setCurrentIndex(self.pagCarrinho)
+        
+    def fn_addCarrinho(self):
+        self.produtoSelecionado['quantidade'] = self.qtdVenda
+        produto = self.produtoSelecionado.copy()
+        self.carrinho.append(produto)
+        
+        
     def fnFilterSell(self):
         descricao = self.lineDesSell.text()
         codigoProd = self.linePrdSell.text()
@@ -182,6 +235,7 @@ class OMNIS(QMainWindow, Ui_MainWindow):
             self.tableSell.setItem(k, 5, QTableWidgetItem(str(desc['estoque'])))
             k += 1
     
+    
     def fn_estoque(self):
         self.stackedWidget.setCurrentIndex(self.pagEstoque)
         
@@ -202,6 +256,11 @@ class OMNIS(QMainWindow, Ui_MainWindow):
         self.stackedWidget.setCurrentIndex(self.pagHome)
         
     def fnt_updateGUI(self, n):
+        if self.carrinho:
+            self.botaoLateral['carrinho']['objeto'].setVisible(True)
+        else:
+            self.botaoLateral['carrinho']['objeto'].setVisible(False)
+            
         if self.stackedWidget.currentIndex() != self.pagHome:
             if not self.frmLateral.isVisible():
                 self.frmLateral.setVisible(True)
@@ -222,23 +281,24 @@ class OMNIS(QMainWindow, Ui_MainWindow):
             self.lineQtdSell.setText(str(self.qtdVenda))
         linha = self.tableSell.currentRow()
         # self.cabecalhoVendas = ["Selecione", "Código", "Descrição", "Custo", "Setor", "Estoque"]
-        custo = 0
-        custoTotal = 0
         try:
-            self.codigo = self.tableSell.item(linha, 1).text()
-            custo = float(self.tableSell.item(linha, 3).text())
+            self.produtoSelecionado['codigo'] = self.tableSell.item(linha, 1).text()
+            self.produtoSelecionado['descricao'] = self.tableSell.item(linha, 2).text()
+            self.produtoSelecionado['custo'] = float(self.tableSell.item(linha, 3).text())
             if self.lineQtdSell.text():
-                custoTotal = custo *  int(self.lineQtdSell.text())
+                self.produtoSelecionado['custoTotal'] = self.produtoSelecionado['custo'] *  self.qtdVenda
         except AttributeError:
             pass
-        self.frmSell.setVisible(self.codigo not in [None, ""]) 
-        self.lblCodeSell.setText(self.codigo)
-        custoTotal = f"{(custoTotal):.2f}"
-        self.lbl_custo_totalSell.setText(f"R${custoTotal}")
+        self.frmSell.setVisible(self.produtoSelecionado['codigo'] not in [None, ""]) 
+        self.lblCodeSell.setText(self.produtoSelecionado['codigo'])
+        self.lbl_custo_totalSell.setText(f"R${self.produtoSelecionado['custoTotal']:.2f}")
         
-        if self.codigo != self.codigoAnterior:
+        if self.produtoSelecionado['codigo'] != self.codigoAnterior:
             self.qtdVenda = 0
-        self.codigoAnterior = self.codigo
+            self.produtoSelecionado['custoTotal'] = 0
+            self.produtoSelecionado['custo'] = 0
+            self.lineQtdSell.setText(str(self.qtdVenda))
+        self.codigoAnterior = self.produtoSelecionado['codigo']
         self.qtdVendaAnt = self.qtdVenda
         
 class Thread_updateGUI(QThread):
@@ -279,7 +339,8 @@ class Thread_firebase(QThread):
     def run(self):
         try:
             if self.acao == "send":
-                self.firebase.fn_addProd(serie=self.serie, dados=self.dados)
+                for itens in self.dados:
+                    self.firebase.fn_addProd(serie=self.serie, dados=itens)
                 self.sinal.emit("enviou com sucesso")
 
             elif self.acao == "get":
